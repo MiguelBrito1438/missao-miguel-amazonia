@@ -69,6 +69,44 @@ if ('IntersectionObserver' in window && !reducedMotion) {
   document.querySelector('.route-figure')?.classList.add('is-visible');
 }
 
+const canoeTrack = document.querySelector('.canoe-journey');
+const canoePath = canoeTrack?.querySelector('.canoe-route-line');
+const canoeFloat = canoeTrack?.querySelector('.canoe-float');
+if (canoePath && canoeFloat && typeof canoePath.getTotalLength === 'function') {
+  const routeLength = canoePath.getTotalLength();
+  let canoeFrame = 0;
+  let paddleStopTimer;
+
+  const placeCanoe = () => {
+    canoeFrame = 0;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollProgress = reducedMotion || maxScroll === 0
+      ? 0.5
+      : Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const point = canoePath.getPointAtLength(routeLength * scrollProgress);
+    canoeFloat.style.left = `${(point.x / 80) * 100}%`;
+    canoeFloat.style.top = `${(point.y / 1000) * 100}%`;
+  };
+
+  const requestCanoePosition = () => {
+    if (!canoeFrame) canoeFrame = window.requestAnimationFrame(placeCanoe);
+  };
+
+  if (reducedMotion) {
+    placeCanoe();
+  } else {
+    const onScroll = () => {
+      requestCanoePosition();
+      canoeFloat.classList.add('is-paddling');
+      window.clearTimeout(paddleStopTimer);
+      paddleStopTimer = window.setTimeout(() => canoeFloat.classList.remove('is-paddling'), 170);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', requestCanoePosition, { passive: true });
+    placeCanoe();
+  }
+}
+
 const copyButton = document.querySelector('[data-copy]');
 const copyStatus = document.querySelector('.copy-status');
 copyButton?.addEventListener('click', async () => {

@@ -6,3 +6,27 @@
 
 
 .instagram-link{margin-top:14px;color:var(--red)}
+
+/* A reserved page gutter lets the canoe travel beside the story without covering it. */
+.canoe-journey{position:fixed;z-index:8;top:78px;right:6px;bottom:22px;width:62px;pointer-events:none;overflow:visible}
+.canoe-track-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.canoe-route-halo,.canoe-route-line{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.canoe-route-halo{stroke:var(--paper);stroke-width:7;opacity:.82}
+.canoe-route-line{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:2 12;opacity:.58}
+.canoe-float{position:absolute;top:0;left:50%;width:64px;transform:translate(-50%,-50%);will-change:top,left}
+.canoe-boat-svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px rgba(23,21,18,.2))}
+.canoe-wake{fill:none;stroke:var(--paper);stroke-width:3;opacity:.86}
+.canoe-hull{fill:var(--yellow);stroke:var(--paper);stroke-width:8;stroke-linejoin:round;paint-order:stroke}
+.canoe-seat,.canoe-leg,.canoe-torso,.canoe-head{stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.canoe-seat{fill:var(--red)}
+.canoe-leg,.canoe-torso,.canoe-head{fill:var(--ink)}
+.canoe-arm,.paddle-shaft{fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.paddle-blade{fill:var(--red);stroke:var(--paper);stroke-width:2;stroke-linejoin:round}
+.canoe-paddle{transform-box:view-box;transform-origin:84px 41px}
+.canoe-float.is-paddling .canoe-paddle{animation:canoe-stroke .34s ease-in-out infinite alternate}
+.canoe-float.is-paddling .canoe-wake{animation:wake-ripple .48s ease-out infinite}
+@keyframes canoe-stroke{from{transform:rotate(-23deg)}to{transform:rotate(25deg)}}
+@keyframes wake-ripple{from{opacity:.18;transform:scaleX(.72)}to{opacity:.9;transform:scaleX(1.08)}}
+@media(min-width:761px){.topbar,.hero{padding-right:calc(max(5vw,24px) + 76px)}.section-pad,.footer{padding-right:calc(max(8vw,32px) + 76px)}}
+@media(max-width:760px){.canoe-journey{top:72px;right:4px;bottom:78px;width:48px}.canoe-float{width:50px}.topbar{padding-right:58px}.hero{padding-right:56px}.section-pad,.footer{padding-right:58px}.mobile-donate{right:54px}}
+@media(prefers-reduced-motion:reduce){.canoe-float.is-paddling .canoe-paddle,.canoe-float.is-paddling .canoe-wake{animation:none!important}.canoe-route-line{stroke-dasharray:none}.canoe-float{transition:none!important}}
