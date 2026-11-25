@@ -30,3 +30,6 @@
 @media(min-width:761px){.topbar,.hero{padding-right:calc(max(5vw,24px) + 76px)}.section-pad,.footer{padding-right:calc(max(8vw,32px) + 76px)}}
 @media(max-width:760px){.canoe-journey{top:72px;right:4px;bottom:78px;width:48px}.canoe-float{width:50px}.topbar{padding-right:58px}.hero{padding-right:56px}.section-pad,.footer{padding-right:58px}.mobile-donate{right:54px}}
 @media(prefers-reduced-motion:reduce){.canoe-float.is-paddling .canoe-paddle,.canoe-float.is-paddling .canoe-wake{animation:none!important}.canoe-route-line{stroke-dasharray:none}.canoe-float{transition:none!important}}
+
+
+@media(min-width:761px) and (max-width:980px){.hero{grid-template-columns:minmax(0,1fr) minmax(250px,.85fr);column-gap:4vw;padding-right:calc(max(5vw,24px) + 54px)}.section-pad,.footer{padding-right:calc(max(8vw,32px) + 58px)}.canoe-journey{right:4px;width:52px}.canoe-float{width:56px}}
