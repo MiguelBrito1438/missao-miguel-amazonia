@@ -112,3 +112,40 @@
 .updates-note .instagram-link{margin-top:30px}
 @media(max-width:760px){.updates-feature{grid-template-columns:1fr;gap:30px;margin-top:42px}.updates-feature .updates-photo img{height:clamp(290px,88vw,420px)}.updates-note{min-height:300px;padding:38px 28px 30px}.updates-note p{font-size:clamp(27px,9vw,38px)}}
 
+/* Encerramento da história com foto e detalhe tipográfico em duas colunas. */
+.story-gallery{display:grid;grid-template-columns:minmax(230px,.62fr) minmax(0,1.38fr);gap:clamp(36px,7vw,110px);align-items:center;margin-top:82px}
+.story-aside{position:relative;min-height:300px;padding:34px 30px 26px 0;border-top:2px solid var(--red);display:flex;flex-direction:column;justify-content:center}
+.story-aside>span{font-size:9px;letter-spacing:.16em;font-weight:800;color:var(--red)}
+.story-aside p{max-width:330px;margin:24px 0 36px;font:600 clamp(24px,3vw,37px)/1.08 var(--display);text-transform:uppercase}
+.story-aside-mark{display:flex;align-items:center;gap:12px;font:700 12px var(--body);letter-spacing:.16em;color:var(--red)}
+.story-aside-mark i{font-style:normal;font-size:17px}
+.story-gallery .story-photo{margin:0;width:100%;max-width:none}
+.story-gallery .story-photo img{height:clamp(370px,42vw,570px);object-position:center 44%}
+@media(max-width:760px){.story-gallery{grid-template-columns:1fr;gap:26px;margin-top:46px}.story-aside{min-height:auto;padding:25px 12px 14px 0}.story-aside p{font-size:clamp(28px,9vw,39px);margin:18px 0 20px}.story-gallery .story-photo img{height:clamp(300px,88vw,440px)}}
+
+/* Cartografia compacta para equilibrar o canto aberto da chamada de viagem. */
+.mission-heading>div.mission-copy{position:relative;max-width:510px;padding-top:0}
+.mission-destination{position:relative;margin:0 0 36px auto;padding:0 0 18px 22px;max-width:370px;border-left:1px solid rgba(247,240,227,.48);display:flex;flex-direction:column;align-items:flex-start}
+.mission-destination-kicker{font-size:8px;letter-spacing:.2em;color:var(--yellow);font-weight:800}
+.mission-destination strong{font:700 clamp(42px,5vw,66px)/.9 var(--display);letter-spacing:.015em;margin-top:10px}
+.mission-destination-state{font-size:9px;letter-spacing:.14em;color:rgba(247,240,227,.7);margin-top:8px}
+.mission-destination svg{position:absolute;width:45%;height:60px;right:0;top:5px;overflow:visible}
+.mission-destination svg path:first-child{fill:none;stroke:var(--yellow);stroke-width:1.5;stroke-dasharray:3 5}
+.mission-destination svg circle{fill:var(--paper)}
+.mission-destination svg circle:last-of-type{fill:var(--yellow)}
+.mission-destination svg .destination-star{fill:none;stroke:var(--yellow);stroke-width:1.2}
+.destination-route-label{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:9px;color:rgba(247,240,227,.72);margin-top:16px;letter-spacing:.04em}
+.destination-route-label i{font-style:normal;color:var(--yellow);font-size:14px}
+@media(max-width:760px){.mission-destination{margin:0 0 30px auto;padding-left:16px;max-width:100%;width:calc(100% - 8px)}.mission-destination strong{font-size:53px}.mission-destination svg{width:48%;top:5px}}
+
+/* Destino em destaque para equilibrar o início da seção de orçamento. */
+.budget-intro{max-width:510px;margin-left:auto;display:flex;flex-direction:column;align-items:stretch}
+.budget-destination{position:relative;min-height:142px;margin-bottom:22px;padding:20px 24px;background:var(--paper-dark);border-left:3px solid var(--red);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden}
+.budget-destination:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(165,39,36,.17);border-radius:50%;right:-40px;top:-76px;box-shadow:0 0 0 18px rgba(165,39,36,.035),0 0 0 38px rgba(165,39,36,.025)}
+.budget-destination>span{font-size:8px;font-weight:800;letter-spacing:.18em;color:var(--red)}
+.budget-destination strong{font:700 clamp(37px,4vw,52px)/.92 var(--display);text-transform:uppercase;margin-top:8px}
+.budget-destination small{font-size:9px;letter-spacing:.12em;color:var(--muted);margin-top:7px;text-transform:uppercase}
+.budget-destination i{position:absolute;right:22px;bottom:15px;font-size:20px;font-style:normal;color:var(--red)}
+.budget-intro>p{max-width:450px;margin:0 0 8px auto}
+@media(max-width:760px){.budget-intro{margin:0;max-width:none}.budget-destination{min-height:126px;margin-bottom:18px;padding:17px 20px}.budget-destination strong{font-size:44px}.budget-intro>p{margin:0}}
+
