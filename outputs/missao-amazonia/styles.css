@@ -100,3 +100,15 @@
 @media(prefers-reduced-motion:reduce){.reading-progress{display:none}}
 
 
+/* A foto e a mensagem dividem o espaço da seção de atualizações. */
+.updates-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:clamp(38px,7vw,110px);align-items:center;margin-top:70px}
+.updates-feature .updates-photo{margin:0;width:100%;max-width:none}
+.updates-feature .updates-photo img{height:clamp(360px,40vw,560px);object-position:center 25%}
+.updates-note{position:relative;padding:44px 38px 38px;background:var(--yellow);color:var(--ink);min-height:340px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.updates-note:before{content:"“";position:absolute;top:-27px;left:24px;font:700 120px/.8 var(--display);color:var(--red)}
+.updates-note-index{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--red)}
+.updates-note p{font:600 clamp(24px,3vw,38px)/1.08 var(--display);text-transform:uppercase;margin:24px 0 14px;max-width:420px}
+.updates-note cite{font-size:11px;font-style:normal;color:var(--muted)}
+.updates-note .instagram-link{margin-top:30px}
+@media(max-width:760px){.updates-feature{grid-template-columns:1fr;gap:30px;margin-top:42px}.updates-feature .updates-photo img{height:clamp(290px,88vw,420px)}.updates-note{min-height:300px;padding:38px 28px 30px}.updates-note p{font-size:clamp(27px,9vw,38px)}}
+
