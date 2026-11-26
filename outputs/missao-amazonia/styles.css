@@ -365,3 +365,27 @@ figcaption{font-size:9px;letter-spacing:.025em;color:var(--muted)}
 }
 @media(max-width:360px){.topbar{width:calc(100% - 16px);padding:0 7px 0 10px}.topbar .wordmark{font-size:9px}.top-donate{font-size:9px;gap:5px}.top-donate span{width:21px;height:21px}.hero h1{font-size:4rem}.participate-choice{grid-template-columns:100px minmax(0,1fr)}.participate-choice h3{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.topbar{backdrop-filter:none;-webkit-backdrop-filter:none}.reveal{opacity:1;transform:none;transition:none}.photo-frame img,.story-photo img,.river-photo>img,.updates-photo img{clip-path:none;transform:none!important;transition:none}.story-photo figcaption,.river-photo figcaption,.updates-photo figcaption{transform:none;opacity:1}.canoe-float,.canoe-float.is-paddling .canoe-paddle,.canoe-float.is-paddling .canoe-rider,.canoe-float.is-paddling .canoe-boat-svg,.canoe-float.is-paddling .canoe-wake{animation:none!important;transition:none!important}.route-line{stroke-dashoffset:0}.route-marker{display:none}}
+
+/* CTA com hierarquia clara e fechamento visual próprio para a campanha. */
+.contact .button-light{min-height:58px;padding:9px 10px 9px 21px;gap:26px;background:var(--ink);color:var(--paper);font-size:14px}
+.contact .button-light span{width:36px;height:36px;background:var(--red);border-color:var(--red);color:var(--paper)}
+.contact .button-light:hover{background:var(--red);color:#fff}
+.contact .button-light:hover span{background:var(--ink);border-color:var(--ink)}
+.contact .button-light:active,.footer-button:active{transform:scale(.985)}
+.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:clamp(32px,7vw,110px);row-gap:42px;padding-top:clamp(58px,8vw,110px);background:var(--red);color:var(--paper)}
+.footer-verse>span{color:var(--yellow);font-size:9px;letter-spacing:.17em}
+.footer-verse p{max-width:1000px;margin:18px 0 0;font-size:clamp(38px,6.1vw,78px);line-height:.9;letter-spacing:-.025em}
+.footer-button{grid-column:2;grid-row:1;align-self:end;min-height:58px;margin:0 0 5px;padding:9px 10px 9px 20px;gap:25px;background:var(--yellow);color:var(--ink);font-size:13px}
+.footer-button:hover{background:var(--paper);color:var(--ink)}
+.footer-button span{width:36px;height:36px;background:var(--ink);border-color:var(--ink);color:var(--yellow)}
+.footer-bottom{grid-column:1/-1;display:flex;align-items:center;gap:24px;padding-top:18px;border-color:rgba(246,239,226,.34);color:rgba(255,255,255,.86)}
+.footer-bottom a{color:var(--yellow);text-underline-offset:4px}
+@media(max-width:760px){
+ .contact .button-light{min-height:54px;padding:7px 8px 7px 14px;gap:12px;font-size:12px}
+ .contact .button-light span{width:32px;height:32px}
+ .footer{grid-template-columns:1fr;row-gap:26px;padding-top:54px}
+ .footer-verse p{max-width:560px;margin-top:13px;font-size:clamp(36px,10vw,52px);line-height:.94}
+ .footer-button{grid-column:1;grid-row:auto;justify-self:start;min-height:54px;margin:2px 0 12px;padding:7px 8px 7px 15px;font-size:12px}
+ .footer-button span{width:32px;height:32px}
+ .footer-bottom{grid-column:1;gap:10px 20px;padding-top:15px}
+}

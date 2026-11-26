@@ -85,8 +85,10 @@ if (canoePath && canoeFloat && typeof canoePath.getTotalLength === 'function') {
     const canoeProgress = reducedMotion ? 0.5 : scrollProgress;
     const point = canoePath.getPointAtLength(routeLength * canoeProgress);
     const trackBounds = canoeTrack.getBoundingClientRect();
-    canoeFloat.style.setProperty('--canoe-x', `${(point.x / 80) * trackBounds.width}px`);
-    canoeFloat.style.setProperty('--canoe-y', `${(point.y / 1000) * trackBounds.height}px`);
+    const canoeX = (point.x / 80) * trackBounds.width - trackBounds.width / 2;
+    const canoeY = (point.y / 1000) * trackBounds.height - trackBounds.height / 2;
+    canoeFloat.style.setProperty('--canoe-x', `${canoeX}px`);
+    canoeFloat.style.setProperty('--canoe-y', `${canoeY}px`);
     if (pageProgress) pageProgress.style.transform = `scaleX(${scrollProgress})`;
   };
 
