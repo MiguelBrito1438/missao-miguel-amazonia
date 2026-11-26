@@ -104,12 +104,6 @@
 .updates-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:clamp(38px,7vw,110px);align-items:center;margin-top:70px}
 .updates-feature .updates-photo{margin:0;width:100%;max-width:none}
 .updates-feature .updates-photo img{height:clamp(360px,40vw,560px);object-position:center 25%}
-.updates-note{position:relative;padding:44px 38px 38px;background:var(--yellow);color:var(--ink);min-height:340px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.updates-note:before{content:"“";position:absolute;top:-27px;left:24px;font:700 120px/.8 var(--display);color:var(--red)}
-.updates-note-index{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--red)}
-.updates-note p{font:600 clamp(24px,3vw,38px)/1.08 var(--display);text-transform:uppercase;margin:24px 0 14px;max-width:420px}
-.updates-note cite{font-size:11px;font-style:normal;color:var(--muted)}
-.updates-note .instagram-link{margin-top:30px}
 @media(max-width:760px){.updates-feature{grid-template-columns:1fr;gap:30px;margin-top:42px}.updates-feature .updates-photo img{height:clamp(290px,88vw,420px)}.updates-note{min-height:300px;padding:38px 28px 30px}.updates-note p{font-size:clamp(27px,9vw,38px)}}
 
 /* Encerramento da história com foto e detalhe tipográfico em duas colunas. */
@@ -125,27 +119,42 @@
 
 /* Cartografia compacta para equilibrar o canto aberto da chamada de viagem. */
 .mission-heading>div.mission-copy{position:relative;max-width:510px;padding-top:0}
-.mission-destination{position:relative;margin:0 0 36px auto;padding:0 0 18px 22px;max-width:370px;border-left:1px solid rgba(247,240,227,.48);display:flex;flex-direction:column;align-items:flex-start}
-.mission-destination-kicker{font-size:8px;letter-spacing:.2em;color:var(--yellow);font-weight:800}
-.mission-destination strong{font:700 clamp(42px,5vw,66px)/.9 var(--display);letter-spacing:.015em;margin-top:10px}
-.mission-destination-state{font-size:9px;letter-spacing:.14em;color:rgba(247,240,227,.7);margin-top:8px}
-.mission-destination svg{position:absolute;width:45%;height:60px;right:0;top:5px;overflow:visible}
-.mission-destination svg path:first-child{fill:none;stroke:var(--yellow);stroke-width:1.5;stroke-dasharray:3 5}
-.mission-destination svg circle{fill:var(--paper)}
-.mission-destination svg circle:last-of-type{fill:var(--yellow)}
-.mission-destination svg .destination-star{fill:none;stroke:var(--yellow);stroke-width:1.2}
-.destination-route-label{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:9px;color:rgba(247,240,227,.72);margin-top:16px;letter-spacing:.04em}
-.destination-route-label i{font-style:normal;color:var(--yellow);font-size:14px}
-@media(max-width:760px){.mission-destination{margin:0 0 30px auto;padding-left:16px;max-width:100%;width:calc(100% - 8px)}.mission-destination strong{font-size:53px}.mission-destination svg{width:48%;top:5px}}
 
-/* Destino em destaque para equilibrar o início da seção de orçamento. */
-.budget-intro{max-width:510px;margin-left:auto;display:flex;flex-direction:column;align-items:stretch}
-.budget-destination{position:relative;min-height:142px;margin-bottom:22px;padding:20px 24px;background:var(--paper-dark);border-left:3px solid var(--red);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden}
-.budget-destination:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(165,39,36,.17);border-radius:50%;right:-40px;top:-76px;box-shadow:0 0 0 18px rgba(165,39,36,.035),0 0 0 38px rgba(165,39,36,.025)}
-.budget-destination>span{font-size:8px;font-weight:800;letter-spacing:.18em;color:var(--red)}
-.budget-destination strong{font:700 clamp(37px,4vw,52px)/.92 var(--display);text-transform:uppercase;margin-top:8px}
-.budget-destination small{font-size:9px;letter-spacing:.12em;color:var(--muted);margin-top:7px;text-transform:uppercase}
-.budget-destination i{position:absolute;right:22px;bottom:15px;font-size:20px;font-style:normal;color:var(--red)}
-.budget-intro>p{max-width:450px;margin:0 0 8px auto}
-@media(max-width:760px){.budget-intro{margin:0;max-width:none}.budget-destination{min-height:126px;margin-bottom:18px;padding:17px 20px}.budget-destination strong{font-size:44px}.budget-intro>p{margin:0}}
+/* Reestruturação editorial: ações em lista aberta, diário com ritmo de roteiro. */
+.participate-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:clamp(54px,9vw,150px);align-items:start}
+.participate-layout>.display{max-width:760px}
+.participate-choices{padding-top:8px}
+.participate-lead{max-width:460px;margin:0 0 34px;font-size:16px;line-height:1.65}
+.participate-choice{display:grid;grid-template-columns:minmax(115px,.62fr) minmax(0,1fr);column-gap:22px;row-gap:8px;padding:20px 0 18px;border-top:1px solid rgba(23,21,18,.24)}
+.participate-choice:last-of-type{border-bottom:1px solid rgba(23,21,18,.24)}
+.participate-choice h3{grid-row:span 2;margin:0;font:700 30px/.95 var(--display);text-transform:uppercase}
+.participate-choice>p{margin:0;font-size:12px;color:#48443d;line-height:1.5}
+.participate-choice>.text-link,.participate-share{grid-column:2}
+.participate-share{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.participate-share .text-button,.participate-share .text-link{margin:0}
+.participate-choice .copy-status{grid-column:2}
+.updates-layout{grid-template-columns:minmax(0,1.1fr) minmax(360px,.8fr);align-items:start}
+.updates-aside{max-width:510px;margin-left:auto;padding-top:8px}
+.instagram-handle{display:block;width:fit-content;margin:0 0 24px;color:var(--red);font:700 clamp(28px,3.2vw,46px)/1 var(--display);text-decoration:none;letter-spacing:-.025em}
+.updates-aside>p{max-width:440px;margin:0 0 20px;font-size:15px;line-height:1.65}
+.updates-feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:clamp(38px,7vw,100px);align-items:center;margin:74px 0 0}
+.updates-feature .updates-photo{margin:0;width:100%;max-width:none}
+.updates-feature .updates-photo img{height:clamp(360px,40vw,560px);object-position:center 25%}
+.field-notes{display:flex;flex-direction:column;justify-content:center;max-width:390px;margin-left:auto;width:100%}
+.field-notes>div{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(23,21,18,.24)}
+.field-notes>div:last-child{border-bottom:1px solid rgba(23,21,18,.24)}
+.field-notes span{font-size:8px;letter-spacing:.14em;font-weight:800;color:var(--red)}
+.field-notes p{margin:0;font:600 23px/1.05 var(--display);text-transform:uppercase}
+@media(max-width:760px){.participate-layout{grid-template-columns:1fr;gap:35px}.participate-choices{padding-top:0}.participate-lead{font-size:14px;margin-bottom:24px}.participate-choice{grid-template-columns:100px minmax(0,1fr);column-gap:16px;padding:17px 0}.participate-choice h3{font-size:25px}.updates-layout{grid-template-columns:1fr;gap:30px}.updates-aside{margin:0;padding:0}.instagram-handle{font-size:36px;margin-bottom:17px}.updates-feature{grid-template-columns:1fr;gap:28px;margin-top:44px}.updates-feature .updates-photo img{height:clamp(290px,88vw,420px)}.field-notes{max-width:none;margin:0}.field-notes>div{grid-template-columns:110px 1fr;padding:15px 0}.field-notes p{font-size:21px}}
+
+/* Uma marca tipográfica substitui os antigos cartões de destino. */
+.mission-heading>div.mission-copy{max-width:510px;padding:0}
+.mission-location{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 32px;padding:0 0 18px;border-bottom:1px solid rgba(247,240,227,.38)}
+.mission-location strong{font:700 clamp(52px,6vw,82px)/.82 var(--display);text-transform:uppercase;letter-spacing:-.025em;color:var(--yellow)}
+.mission-location span{margin-top:10px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--paper)}
+.mission-location small{margin-top:15px;font-size:8px;letter-spacing:.18em;font-weight:800;color:var(--yellow)}
+.budget-head{align-items:start}
+.budget-intro{padding-top:6px}
+.budget-intro>p{margin:0 0 8px;max-width:460px}
+@media(max-width:760px){.mission-location strong{font-size:62px}.mission-location{margin-bottom:24px}.budget-intro{padding-top:0}}
 
