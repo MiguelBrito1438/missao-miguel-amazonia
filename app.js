@@ -72,6 +72,9 @@ if ('IntersectionObserver' in window && !reducedMotion) {
 const canoeTrack = document.querySelector('.canoe-journey');
 const canoePath = canoeTrack?.querySelector('.canoe-route-line');
 const canoeFloat = canoeTrack?.querySelector('.canoe-float');
+const pageProgress = document.querySelector('[data-page-progress]');
+const heroParallaxImage = document.querySelector('.photo-frame img');
+const heroSection = document.querySelector('.hero');
 if (canoePath && canoeFloat && typeof canoePath.getTotalLength === 'function') {
   const routeLength = canoePath.getTotalLength();
   let canoeFrame = 0;
@@ -80,12 +83,17 @@ if (canoePath && canoeFloat && typeof canoePath.getTotalLength === 'function') {
   const placeCanoe = () => {
     canoeFrame = 0;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const scrollProgress = reducedMotion || maxScroll === 0
-      ? 0.5
-      : Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    const point = canoePath.getPointAtLength(routeLength * scrollProgress);
+    const scrollProgress = maxScroll === 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const canoeProgress = reducedMotion ? 0.5 : scrollProgress;
+    const point = canoePath.getPointAtLength(routeLength * canoeProgress);
     canoeFloat.style.left = `${(point.x / 80) * 100}%`;
     canoeFloat.style.top = `${(point.y / 1000) * 100}%`;
+    if (pageProgress) pageProgress.style.transform = `scaleX(${scrollProgress})`;
+    if (!reducedMotion && heroParallaxImage && heroSection) {
+      const heroRange = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+      const heroProgress = Math.min(1, Math.max(0, window.scrollY / heroRange));
+      heroParallaxImage.style.setProperty('--hero-parallax', `${heroProgress * 18}px`);
+    }
   };
 
   const requestCanoePosition = () => {
